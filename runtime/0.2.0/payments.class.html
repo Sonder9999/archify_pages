@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-unified="true" data-motion="still">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="archify-general 0.2.0">
+<title>Payment module types</title>
+<link rel="stylesheet" href="./archify.css" onerror="document.getElementById('archify-status').textContent='样式资源加载失败 / Stylesheet failed to load'">
+</head>
+<body>
+<main id="archify-root" data-archify-root aria-busy="true"><p id="archify-status" role="status">正在加载图表 / Loading diagram…</p></main>
+<script id="archify-data" type="application/json">{"runtimeVersion":"0.2.0","diagram":{"schema_version":1,"diagram_type":"class","meta":{"title":"Payment module types","subtitle":"OrderService depends on the PaymentGateway contract; card and wallet gateways implement it.","output":"payments-class.html","quality_profile":"showcase"},"layout":{"mode":"grid"},"types":[{"id":"order_service","label":"OrderService","kind":"class","sublabel":"Creates orders and starts payment","row":0,"col":0,"attributes":[{"name":"gateway","type":"PaymentGateway","visibility":"private"}],"methods":[{"name":"createOrder","parameters":"cart: Cart","returns":"Order","visibility":"public"},{"name":"checkout","parameters":"order: Order","returns":"Receipt","visibility":"public"}]},{"id":"payment_gateway","label":"PaymentGateway","kind":"interface","sublabel":"Payment contract every channel fulfils","row":0,"col":1.5,"methods":[{"name":"pay","parameters":"amount: Money","returns":"Result","visibility":"public","abstract":true}]},{"id":"order","label":"Order","kind":"class","sublabel":"Order identity, amount, and status","row":1,"col":0,"attributes":[{"name":"id","type":"OrderId","visibility":"public"},{"name":"amount","type":"Money","visibility":"public"},{"name":"status","type":"OrderStatus","visibility":"public"}],"methods":[{"name":"markPaid","returns":"void","visibility":"public"}]},{"id":"card_gateway","label":"CardGateway","kind":"class","sublabel":"Charges a bank card","row":1,"col":1,"methods":[{"name":"pay","parameters":"amount: Money","returns":"Result","visibility":"public"}]},{"id":"wallet_gateway","label":"WalletGateway","kind":"class","sublabel":"Debits a stored wallet balance","row":1,"col":2,"methods":[{"name":"pay","parameters":"amount: Money","returns":"Result","visibility":"public"}]}],"relationships":[{"id":"uses_gateway","from":"order_service","to":"payment_gateway","kind":"dependency","label":"pays through"},{"id":"creates_order","from":"order_service","to":"order","kind":"dependency","label":"creates"},{"id":"card_implements","from":"card_gateway","to":"payment_gateway","kind":"realization"},{"id":"wallet_implements","from":"wallet_gateway","to":"payment_gateway","kind":"realization"}]},"options":{},"compileOptions":{}}</script>
+<script src="./archify.js" defer onerror="document.getElementById('archify-status').textContent='查看器资源加载失败 / Viewer failed to load'"></script>
+</body>
+</html>

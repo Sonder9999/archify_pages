@@ -1,0 +1,53 @@
+{
+  "embedVersion": "0.2.0",
+  "schemaVersions": [
+    1,
+    2,
+    3
+  ],
+  "schemaVersionsByType": {
+    "architecture": [
+      1
+    ],
+    "workflow": [
+      1,
+      2
+    ],
+    "sequence": [
+      1
+    ],
+    "lifecycle": [
+      3
+    ],
+    "dataflow": [
+      1
+    ],
+    "erd": [
+      1
+    ],
+    "class": [
+      1
+    ],
+    "tree": [
+      1
+    ],
+    "timeline": [
+      1
+    ],
+    "waterfall": [
+      1
+    ]
+  },
+  "diagramTypes": [
+    "architecture",
+    "workflow",
+    "sequence",
+    "lifecycle",
+    "dataflow",
+    "erd",
+    "class",
+    "tree",
+    "timeline",
+    "waterfall"
+  ]
+}
