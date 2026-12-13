@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en" data-theme="dark" data-unified="true" data-motion="still">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="generator" content="archify-general 0.2.0">
+<title>Checkout request execution</title>
+<link rel="stylesheet" href="./archify.css" onerror="document.getElementById('archify-status').textContent='样式资源加载失败 / Stylesheet failed to load'">
+</head>
+<body>
+<main id="archify-root" data-archify-root aria-busy="true"><p id="archify-status" role="status">正在加载图表 / Loading diagram…</p></main>
+<script id="archify-data" type="application/json">{"runtimeVersion":"0.2.0","diagram":{"schema_version":1,"diagram_type":"waterfall","meta":{"title":"Checkout request execution","subtitle":"Illustrative timing: inventory lookup and discount calculation run concurrently; payment follows.","output":"checkout-request-waterfall.html","evidence":"illustrative","unit":"ms","quality_profile":"showcase"},"spans":[{"id":"request","name":"POST /checkout","service":"checkout-api","start":0,"end":1200,"detail":"Parent of every step below; its duration is not added to theirs."},{"id":"auth","name":"Authenticate caller","service":"identity","start":0,"duration":100,"parent":"request"},{"id":"inventory","name":"Look up inventory","service":"inventory","start":100,"duration":300,"parent":"request"},{"id":"discount","name":"Calculate discount","service":"checkout-api","start":100,"duration":200,"parent":"request"},{"id":"payment","name":"Charge payment","service":"payments","start":400,"duration":650,"parent":"request"},{"id":"save","name":"Write order","service":"checkout-api","start":1050,"duration":150,"parent":"request"}]},"options":{},"compileOptions":{}}</script>
+<script src="./archify.js" defer onerror="document.getElementById('archify-status').textContent='查看器资源加载失败 / Viewer failed to load'"></script>
+</body>
+</html>
