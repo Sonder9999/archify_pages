@@ -6193,7 +6193,7 @@
 .archify-instance .archify-body { color: var(--archify-text, var(--text)); }
 .archify-instance .diagram-nav button { color: var(--archify-accent, var(--text)); }
 .archify-instance .toolbar .preset-wrap, .archify-instance .toolbar .export-wrap { position: static; }
-.archify-instance .preset-menu, .archify-instance .export-menu { position: absolute; top: 100%; right: 0; left: auto; box-sizing: border-box; width: min(300px, 100%); max-width: 100%; max-height: min(480px, var(--archify-embed-height, 420px)); overflow-y: auto; }
+.archify-instance .preset-menu, .archify-instance .export-menu { position: absolute; top: calc(100% + 4px); right: 0; left: auto; box-sizing: border-box; width: min(300px, 100cqi); max-width: 100cqi; max-height: min(480px, var(--archify-embed-height, 420px)); overflow-x: hidden; overflow-y: auto; z-index: 40; }
 .archify-instance .node-finder { max-width: calc(100% - 24px); }
 .archify-instance[data-controls="compact"] .semantic-lens,
 .archify-instance[data-controls="compact"] .route-probe,
@@ -6212,13 +6212,21 @@
 .archify-instance[data-show-motion="false"] #btn-motion,
 .archify-instance[data-show-export="false"] .export-wrap,
 .archify-instance[data-show-search="false"] :is(#btn-node-finder,.node-finder),
+.archify-instance[data-show-help="false"] :is(#btn-diagram-guide,.diagram-guide),
+.archify-instance[data-show-zoom="false"] .diagram-nav :is([data-view="out"],[data-view="reset"],[data-view="in"]),
+.archify-instance[data-show-fit="false"] .diagram-nav [data-view="fit"],
 .archify-instance[data-show-fullscreen="false"] #btn-fullscreen,
+.archify-instance[data-show-legend="false"] [data-legend],
+.archify-instance[data-nav-visible="false"] .diagram-nav,
 .archify-instance :is(#btn-overview-map,.overview-map,.overview-map-feedback),
 .archify-instance[data-show-notes="false"] .cards,
 .archify-instance[data-show-index="false"] .node-outline,
 .archify-instance[data-toolbar-visible="false"] .toolbar,
 .archify-instance[data-toolbar-group-visible="false"] .toolbar-group,
 .archify-instance[data-rail-visible="false"] .reader-rail { display: none !important; }
+.archify-instance[data-nav-visible="false"] .diagram-container { padding-bottom: 12px; }
+.archify-instance .archify-caption { margin: 8px 2px 0; font-size: 12px; line-height: 1.55; color: var(--archify-muted, var(--text-muted)); }
+.archify-instance .archify-caption[hidden] { display: none; }
 .archify-instance[data-controls="compact"][data-show-search="false"] .diagram-nav [data-view="out"] { margin-left: 0; }
 .archify-instance[data-display="diagram"] :is(.diagram-nav,.overview-map,.focus-chip,.node-finder,.diagram-guide,.route-probe,.semantic-lens,.unified-typography-note) { display: none !important; }
 .archify-instance[data-display="diagram"] .diagram-container { padding: 12px; }

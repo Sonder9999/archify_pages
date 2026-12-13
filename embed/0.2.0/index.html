@@ -3,47 +3,230 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Archify Embed 0.2.0：一次资源引入、一块原始 JSON，在文章内部展示交互图表。支持十种图表、Mist 与Meadow 暖野皮肤，以及移动端双指缩放与协同滚动。">
-  <title>Archify Embed 0.2.0 · 文章内嵌</title>
+  <meta name="description" content="Archify Embed 0.2.0 工作台：10 种图表、Mist 与 Meadow 皮肤、可定制画布控件与默认缩放，一键复制 Markdown 正文代码。">
+  <title>Archify Embed 0.2.0 · 文章内嵌工作台</title>
   <style>
-    :root{color-scheme:dark;--bg:#0b1018;--panel:#121925;--line:#283243;--text:#edf2f8;--muted:#a3afc1;--accent:#54d4cf}
-    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.7 system-ui,-apple-system,"Segoe UI",sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
-    button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:wait}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-    .wrap{width:min(1240px,calc(100% - 64px));margin:auto}header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:25px 0;border-bottom:1px solid var(--line)}.brand{font-size:21px;font-weight:750;letter-spacing:-.6px;color:var(--text)}.brand span{color:var(--accent);margin-left:8px;font-size:12px;font-weight:500;letter-spacing:0}nav{display:flex;gap:22px;font-size:13px}nav a{color:var(--muted)}
-    .hero{padding:42px 0 30px}.eyebrow{margin:0 0 12px;color:var(--accent);letter-spacing:2px;font:12px/1.5 ui-monospace,Consolas,monospace}h1{margin:0 0 14px;font-size:clamp(30px,4vw,44px);line-height:1.3;letter-spacing:-1.2px}.intro{max-width:800px;margin:0;color:var(--muted)}.facts{display:flex;gap:10px;flex-wrap:wrap;margin-top:19px}.facts span{border:1px solid var(--line);border-radius:6px;padding:3px 10px;font-size:12px;color:var(--muted)}
-    .layout{display:grid;grid-template-columns:300px minmax(0,1fr);gap:20px;align-items:start}.panel{border:1px solid var(--line);border-radius:13px;background:var(--panel);min-width:0;overflow:hidden}.settings{padding:20px}h2{font-size:18px;line-height:1.5;margin:0 0 16px}h3{font-size:14px;margin:16px 0 10px}.field{display:block;margin-bottom:14px}.field>span{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}
-    input[type=url],input[type=number],select,textarea{width:100%;min-width:0;border:1px solid #354257;background:var(--bg);color:var(--text);border-radius:7px;padding:8px 10px;font-size:13px}input[type=checkbox]{accent-color:var(--accent);width:16px;height:16px;margin:0}.checks{display:grid;grid-template-columns:1fr 1fr;gap:10px}.check{display:flex;align-items:center;gap:8px;font-size:12px}.motion{margin-bottom:14px}.hint{font-size:12px;color:var(--muted);margin:10px 0 0}.settings details{margin-top:18px}.settings summary{font-size:13px;color:var(--muted);cursor:pointer}.settings details .checks{margin-top:12px}.colors{margin-bottom:16px}.colors label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px;margin-bottom:8px}.colors input{width:48px;height:28px;padding:2px;border:1px solid var(--line);border-radius:5px;background:var(--bg)}[hidden]{display:none!important}
-    .primary,.secondary{border:1px solid var(--line);border-radius:7px;font-size:12px;padding:7px 12px}.primary{background:var(--accent);border-color:var(--accent);color:#07201f;font-weight:650}.secondary{background:transparent;color:var(--text)}.secondary:hover{border-color:var(--accent)}.settings .primary{width:100%;margin-top:20px}.preview-head,.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:17px 20px;border-bottom:1px solid var(--line)}.preview-head h2,.section-head h2{margin:0}.badge{font:12px/1.5 ui-monospace,Consolas,monospace;color:var(--accent)}
-    .stage{padding:18px;--card-bg:#121925;--primary:#54d4cf;--tw-prose-body:#edf2f8;--tw-prose-captions:#a3afc1;--line-divider:#283243}.stage[data-host-theme=light]{--card-bg:#fff;--primary:#167e79;--tw-prose-body:#273442;--tw-prose-captions:#607183;--line-divider:#dce3e9}.preview-note{padding:0 20px 15px;margin:0;color:var(--muted);font-size:12px}.status{min-height:23px;margin:14px 0 0;color:var(--accent);font-size:12px;overflow-wrap:anywhere}.status[data-error=true]{color:#ffabab}
-    .editor{margin-top:20px}.editor-body{padding:18px 20px}.editor textarea{display:block;height:280px;resize:vertical;font:12px/1.7 ui-monospace,Consolas,monospace;tab-size:2}.editor-actions{display:flex;gap:12px;align-items:center;margin-top:12px}.editor-actions .hint{margin:0}.copy-section{margin:26px 0}.copy-body{padding:20px}.address{display:flex;align-items:end;gap:12px}.address .field{flex:1;min-width:0;margin:0}.address button{flex-shrink:0}.snippet{max-height:340px;overflow:auto;white-space:pre;margin:18px 0 0;padding:17px;border:1px solid var(--line);border-radius:7px;background:var(--bg);font:12px/1.8 ui-monospace,Consolas,monospace}.resource-links{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:16px;font:12px/1.7 ui-monospace,Consolas,monospace}.explain{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin:28px 0 38px}.explain h2{margin-bottom:10px}.explain p{margin:0;color:var(--muted);font-size:13px}.explain code{color:var(--text);font-size:12px}footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:20px 0 28px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
-    @media(max-width:850px){.layout{grid-template-columns:245px minmax(0,1fr)}.wrap{width:calc(100% - 32px)}.settings{padding:16px}.stage{padding:12px}.checks{gap:10px 6px}}
-    @media(max-width:650px){header{flex-wrap:wrap;padding:18px 0;gap:12px}nav{gap:16px}.hero{padding:30px 0 24px}.layout{grid-template-columns:1fr}.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.settings-grid .colors{grid-column:1/-1}.preview-head,.section-head{padding:14px 16px}.copy-body,.editor-body{padding:16px}.address{flex-wrap:wrap}.address .field{flex-basis:100%}.explain{grid-template-columns:1fr;gap:22px}.editor-actions{flex-wrap:wrap}.preview-head{align-items:start}.badge{font-size:11px}.hero h1{font-size:30px}}
+    :root{color-scheme:dark;--bg:#0b1018;--panel:#121925;--panel-2:#172030;--line:#263143;--text:#edf2f8;--muted:#97a5b9;--accent:#54d4cf;--accent-ink:#07201f}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font:14px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+    a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}
+    button,input,select,textarea{font:inherit}button{cursor:pointer}button:disabled{opacity:.45;cursor:not-allowed}
+    :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+    .wrap{width:min(1320px,calc(100% - 32px));margin:0 auto;padding-bottom:28px}
+
+    /* Compact single-row top bar */
+    .topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);margin-bottom:16px}
+    .brand-group{display:flex;align-items:baseline;gap:12px;min-width:0;flex-wrap:wrap}
+    .brand{font-size:18px;font-weight:750;letter-spacing:-.4px;color:var(--text);white-space:nowrap}
+    .brand span{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:rgba(84,212,207,.12);color:var(--accent);font:600 11px/1.6 ui-monospace,Consolas,monospace;vertical-align:middle}
+    .tagline{margin:0;font-size:12px;color:var(--muted)}
+    .top-actions{display:flex;align-items:center;gap:14px;flex-shrink:0;font-size:13px}
+    .top-actions a{color:var(--muted)}.top-actions a:hover{color:var(--text);text-decoration:none}
+
+    /* Buttons */
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);border-radius:7px;padding:6px 12px;font-size:12px;font-weight:500;background:transparent;color:var(--text);transition:border-color .14s,background .14s}
+    .btn:hover:not(:disabled){border-color:var(--accent)}
+    .btn-primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:650}
+    .btn-primary:hover:not(:disabled){filter:brightness(1.06)}
+    .btn-sm{padding:4px 9px;font-size:12px}
+
+    /* Workbench grid */
+    .workbench{display:grid;grid-template-columns:304px minmax(0,1fr);gap:16px;align-items:start}
+    .card{border:1px solid var(--line);border-radius:12px;background:var(--panel);min-width:0;overflow:hidden}
+    .card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 16px;border-bottom:1px solid var(--line);background:rgba(255,255,255,.015)}
+    .card-head h2{margin:0;font-size:14px;font-weight:650}
+    .badge{font:11px/1.4 ui-monospace,Consolas,monospace;color:var(--accent)}
+
+    /* Sidebar config */
+    .sidebar{position:sticky;top:14px}
+    .sidebar-toggle{display:none;width:100%;justify-content:space-between;padding:11px 14px;border:0;background:transparent;color:var(--text);font-weight:650;font-size:13px}
+    .settings{padding:14px}
+    .group{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+    .group:last-of-type{padding-bottom:0;margin-bottom:0;border-bottom:0}
+    .group-title{margin:0 0 8px;font-size:11px;font-weight:650;letter-spacing:.4px;text-transform:uppercase;color:var(--muted)}
+    .row-2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+    .field{display:block;margin-bottom:8px}
+    .field:last-child{margin-bottom:0}
+    .field>span{display:block;font-size:11px;color:var(--muted);margin-bottom:4px}
+    input[type=url],input[type=number],input[type=text],select,textarea{width:100%;min-width:0;border:1px solid #324056;background:var(--bg);color:var(--text);border-radius:7px;padding:6px 9px;font-size:12px}
+    input[type=checkbox]{accent-color:var(--accent);width:14px;height:14px;margin:0;flex-shrink:0}
+    .checks{display:grid;grid-template-columns:1fr 1fr;gap:6px 8px}
+    .check{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text);cursor:pointer;user-select:none}
+    .colors{margin-top:8px;padding:8px;border:1px solid var(--line);border-radius:8px;background:var(--bg);display:grid;grid-template-columns:1fr 1fr;gap:6px 10px}
+    .colors label{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;color:var(--muted)}
+    .colors input{width:34px;height:22px;padding:1px;border:1px solid var(--line);border-radius:4px;background:var(--panel)}
+    [hidden]{display:none!important}
+    .status{margin:10px 0 0;min-height:18px;font-size:11px;color:var(--accent);overflow-wrap:anywhere}
+    .status[data-error=true]{color:#ff9e9e}
+
+    /* Main stage */
+    .main-col{display:flex;flex-direction:column;gap:14px;min-width:0}
+    .preview-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+    .seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;background:var(--bg);padding:2px;gap:2px}
+    .seg button{border:0;border-radius:5px;background:transparent;color:var(--muted);padding:3px 9px;font-size:11px}
+    .seg button[aria-pressed="true"]{background:var(--panel-2);color:var(--text);font-weight:600}
+    .stage-wrap{padding:14px;display:flex;justify-content:center;background:radial-gradient(circle at top,rgba(84,212,207,.04),transparent 65%)}
+    .stage{width:100%;transition:max-width .18s ease;--card-bg:#121925;--primary:#54d4cf;--tw-prose-body:#edf2f8;--tw-prose-captions:#a3afc1;--line-divider:#283243}
+    .stage[data-host-theme=light]{--card-bg:#fff;--primary:#167e79;--tw-prose-body:#273442;--tw-prose-captions:#607183;--line-divider:#dce3e9}
+    .stage[data-viewport=mobile]{max-width:390px;padding:10px;border:1px dashed var(--line);border-radius:14px;background:var(--bg)}
+
+    /* Tabbed drawer under preview */
+    .tabs{display:flex;gap:4px}
+    .tabs button{border:0;border-radius:6px;background:transparent;color:var(--muted);padding:5px 11px;font-size:12px;font-weight:500}
+    .tabs button[aria-selected="true"]{background:var(--panel-2);color:var(--text);font-weight:650}
+    .tab-pane{padding:14px 16px}
+    .address{display:flex;align-items:end;gap:8px;margin-bottom:8px}
+    .address .field{flex:1;min-width:0;margin:0}
+    .snippet{margin:10px 0 0;padding:12px 14px;max-height:240px;overflow:auto;white-space:pre;border:1px solid var(--line);border-radius:8px;background:var(--bg);font:12px/1.65 ui-monospace,Consolas,monospace}
+    .resource-links{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:10px;font:12px/1.5 ui-monospace,Consolas,monospace}
+    .editor-area{display:block;height:220px;resize:vertical;font:12px/1.6 ui-monospace,Consolas,monospace;tab-size:2}
+    .editor-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+    .hint{margin:0;font-size:12px;color:var(--muted)}
+    .guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .guide-grid h3{margin:0 0 6px;font-size:13px}
+    .guide-grid p{margin:0;font-size:12px;color:var(--muted);line-height:1.7}
+    .guide-grid code{color:var(--text);font-size:11px}
+
+    footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:12px}
+
+    /* Mobile & Tablet responsive */
+    @media(max-width:900px){
+      .wrap{width:calc(100% - 20px)}
+      .topbar{flex-wrap:wrap;padding:12px 0;gap:10px}
+      .tagline{display:none}
+      .workbench{grid-template-columns:1fr;gap:12px}
+      .main-col{order:-1}
+      .sidebar{position:static}
+      .sidebar-toggle{display:flex;align-items:center}
+      .sidebar[data-collapsed="true"] .settings{display:none}
+      .stage-wrap{padding:10px}
+      .viewport-switch{display:none}
+      .address{flex-wrap:wrap}
+      .address .field{flex-basis:100%}
+      .guide-grid{grid-template-columns:1fr}
+    }
   </style>
   <script src="./archify-embed.js" defer></script>
 </head>
 <body>
   <div class="wrap">
-    <header><a class="brand" href="../../index.html">Archify <span>EMBED 0.2.0</span></a><nav aria-label="导航"><a href="#playground">参数预览</a><a href="#copy">正文代码</a><a href="./README.md">使用说明 ↗</a></nav></header>
-    <main>
-      <div class="hero"><p class="eyebrow">JSON → ARTICLE</p><h1>把图表，直接写进文章。</h1><p class="intro">正文引入一次公共脚本，放入完整 Archify JSON。库自动加载样式与字体、创建交互图表；主题、颜色和按钮通过参数配置。</p><div class="facts"><span>10 种图表</span><span>Meadow 暖野皮肤</span><span>移动端触控优化</span><span>文章内显示 · 同页多图</span><span>独立版本目录</span><span>无需博客插件</span></div></div>
-      <div class="layout" id="playground">
-        <form class="panel settings" id="settings">
-          <h2>配置图表</h2>
-          <div class="settings-grid">
-            <label class="field"><span>图表示例</span><select id="sample"><option value="architecture">架构图 · Archify 的组成</option><option value="workflow">流程图 · 制作与分享</option><option value="sequence">时序图 · 浏览器加载</option><option value="dataflow">数据流图 · 数据到页面</option><option value="lifecycle">生命周期 · 版本维护</option><option value="erd">实体关系图 · 订单数据模型</option><option value="class">类图 · 支付领域模型</option><option value="tree">树状图 · 仓库目录结构</option><option value="timeline">时间线 · 开发演进记录</option><option value="waterfall">瀑布图 · 结账请求耗时</option></select></label>
-            <label class="field"><span>明暗主题</span><select id="theme"><option value="auto">Auto · 跟随宿主</option><option value="light">Light · 浅色</option><option value="dark">Dark · 深色</option></select></label>
-            <label class="field"><span>文章配色</span><select id="palette"><option value="blog">Blog · 通用文章</option><option value="mist">Mist · 浅雾适配</option><option value="meadow">Meadow · 暖野奶油</option><option value="custom">Custom · 自定义颜色</option></select></label>
-            <label class="field"><span>画布高度 / px</span><input id="height" type="number" min="120" max="10000" step="1" value="560" required></label>
-            <div class="colors" id="colors" hidden><label>背景 / surface<input type="color" id="surface" value="#142329"></label><label>正文 / text<input type="color" id="text" value="#e9f0f1"></label><label>主色 / accent<input type="color" id="accent" value="#7ac7bf"></label><label>次要文字 / muted<input type="color" id="muted" value="#9badb2"></label><label>边框 / border<input type="color" id="border" value="#354950"></label></div>
+    <header class="topbar">
+      <div class="brand-group">
+        <a class="brand" href="../../index.html">Archify <span>EMBED 0.2.0</span></a>
+        <p class="tagline">10 种图表 · Mist / Meadow 皮肤 · 全控件可定制 · 移动端协同触控</p>
+      </div>
+      <div class="top-actions">
+        <a href="./README.md">参数说明</a>
+        <a href="../../index.html">首页</a>
+        <button class="btn btn-primary btn-sm" id="quick-copy" type="button" disabled>复制正文代码</button>
+      </div>
+    </header>
+
+    <main class="workbench">
+      <aside class="card sidebar" id="sidebar" data-collapsed="true">
+        <button class="sidebar-toggle" id="sidebar-toggle" type="button" aria-expanded="false">
+          <span>配置图表参数</span>
+          <span class="badge" id="sidebar-toggle-label">展开</span>
+        </button>
+        <form class="settings" id="settings">
+          <div class="group">
+            <p class="group-title">图表与外观</p>
+            <label class="field"><span>图表示例（10 种）</span>
+              <select id="sample">
+                <option value="architecture">架构图 · Archify 的组成</option>
+                <option value="workflow">流程图 · 制作与分享</option>
+                <option value="sequence">时序图 · 浏览器加载</option>
+                <option value="dataflow">数据流图 · 数据到页面</option>
+                <option value="lifecycle">生命周期 · 版本维护</option>
+                <option value="erd">实体关系图 · 订单数据模型</option>
+                <option value="class">类图 · 支付领域模型</option>
+                <option value="tree">树状图 · 仓库目录结构</option>
+                <option value="timeline">时间线 · 开发演进记录</option>
+                <option value="waterfall">瀑布图 · 结账请求耗时</option>
+              </select>
+            </label>
+            <div class="row-2">
+              <label class="field"><span>明暗主题</span>
+                <select id="theme">
+                  <option value="auto">Auto · 跟随宿主</option>
+                  <option value="light">Light · 浅色</option>
+                  <option value="dark">Dark · 深色</option>
+                </select>
+              </label>
+              <label class="field"><span>文章配色</span>
+                <select id="palette">
+                  <option value="blog">Blog · 通用文章</option>
+                  <option value="mist">Mist · 浅雾适配</option>
+                  <option value="meadow">Meadow · 暖野奶油</option>
+                  <option value="custom">Custom · 自定义</option>
+                </select>
+              </label>
+            </div>
+            <div class="colors" id="colors" hidden>
+              <label>背景<input type="color" id="surface" value="#142329"></label>
+              <label>正文<input type="color" id="text" value="#e9f0f1"></label>
+              <label>主色<input type="color" id="accent" value="#7ac7bf"></label>
+              <label>次要<input type="color" id="muted" value="#9badb2"></label>
+              <label>边框<input type="color" id="border" value="#354950"></label>
+            </div>
+            <div class="row-2" style="margin-top:8px">
+              <label class="field"><span>画布高度 / px</span>
+                <input id="height" type="number" min="120" max="10000" step="10" value="480" required>
+              </label>
+              <label class="field"><span>完整适配倍率 / %</span>
+                <input id="initialZoom" type="number" min="50" max="250" step="5" value="100" placeholder="100">
+              </label>
+            </div>
+            <label class="field" style="margin-top:8px"><span>下方说明文字（留空隐藏）</span>
+              <input id="caption" type="text" maxlength="500" placeholder="例如：拖动平移，双指缩放图表">
+            </label>
           </div>
-          <label class="check motion"><input id="motion" type="checkbox" checked>启用图表动态</label>
-          <h3>显示入口</h3><div class="checks"><label class="check"><input id="showMotion" type="checkbox">动态按钮</label><label class="check"><input id="showExport" type="checkbox">导出按钮</label><label class="check"><input id="showSearch" type="checkbox">搜索按钮</label><label class="check"><input id="showFullscreen" type="checkbox" checked>全屏按钮</label></div>
-          <p class="hint">动态默认开启；动态、导出、搜索默认隐藏。地图入口不提供。</p>
-          <details><summary>标题、主题与附加内容</summary><div class="checks"><label class="check"><input id="showTitle" type="checkbox">大标题</label><label class="check"><input id="showTheme" type="checkbox">主题按钮</label><label class="check"><input id="showPreset" type="checkbox">皮肤按钮</label><label class="check"><input id="showNotes" type="checkbox">说明卡片</label><label class="check"><input id="showIndex" type="checkbox">节点索引</label></div></details>
-          <button class="primary" id="apply-options" type="submit">应用参数</button><p class="status" id="preview-status" role="status" aria-live="polite">正在加载预览…</p>
+
+          <div class="group">
+            <p class="group-title">画布与右下角控件</p>
+            <div class="checks">
+              <label class="check"><input id="showHelp" type="checkbox" checked>帮助按钮 (?)</label>
+              <label class="check"><input id="showZoom" type="checkbox" checked>缩放 (- / +)</label>
+              <label class="check"><input id="showFit" type="checkbox" checked>完整适配</label>
+              <label class="check"><input id="showFullscreen" type="checkbox" checked>全屏按钮</label>
+              <label class="check"><input id="showLegend" type="checkbox" checked>左下角图例</label>
+              <label class="check"><input id="motion" type="checkbox" checked>启用动态</label>
+            </div>
+          </div>
+
+          <div class="group">
+            <p class="group-title">顶部栏与附加内容</p>
+            <div class="checks">
+              <label class="check"><input id="showTitle" type="checkbox">大标题</label>
+              <label class="check"><input id="showTheme" type="checkbox">主题切换</label>
+              <label class="check"><input id="showPreset" type="checkbox">皮肤切换</label>
+              <label class="check"><input id="showMotion" type="checkbox">动态按钮</label>
+              <label class="check"><input id="showExport" type="checkbox">导出按钮</label>
+              <label class="check"><input id="showSearch" type="checkbox">搜索按钮</label>
+              <label class="check"><input id="showNotes" type="checkbox">说明卡片</label>
+              <label class="check"><input id="showIndex" type="checkbox">节点索引</label>
+            </div>
+          </div>
+
+          <p class="status" id="preview-status" role="status" aria-live="polite">正在加载预览…</p>
         </form>
-        <div>
-          <section class="panel" aria-labelledby="preview-heading"><div class="preview-head"><h2 id="preview-heading">文章内预览</h2><span class="badge" id="diagram-info">Embed 0.2.0</span></div><div class="stage" id="stage"><script type="application/json" data-archify data-options='{"height":560}' id="preview-data">{
+      </aside>
+
+      <div class="main-col">
+        <section class="card" aria-labelledby="preview-heading">
+          <div class="card-head">
+            <h2 id="preview-heading">实时预览</h2>
+            <div class="preview-tools">
+              <span class="badge" id="diagram-info">Embed 0.2.0</span>
+              <div class="seg viewport-switch" role="group" aria-label="预览视口宽度">
+                <button type="button" data-vp="desktop" aria-pressed="true">桌面</button>
+                <button type="button" data-vp="mobile" aria-pressed="false">手机 390px</button>
+              </div>
+            </div>
+          </div>
+          <div class="stage-wrap">
+            <div class="stage" id="stage" data-viewport="desktop">
+              <script type="application/json" data-archify data-options='{"height":480}' id="preview-data">{
   "schema_version": 1,
   "diagram_type": "architecture",
   "meta": {
@@ -233,15 +416,71 @@
       ]
     }
   ]
-}</script></div><p class="preview-note">桌面端拖动平移、Ctrl / ⌘ + 滚轮缩放；移动端双指缩放、放大后单指平移，默认放行文章纵向滚动。全屏按钮位于图表左下角。</p><noscript><p>请启用 JavaScript 查看交互图表。正文用法也可在 README 中阅读。</p></noscript></section>
-          <section class="panel editor" aria-labelledby="editor-heading"><div class="section-head"><h2 id="editor-heading">原始 Archify JSON</h2><button class="secondary" id="reset-json" type="button">恢复当前示例</button></div><div class="editor-body"><label class="field" for="json"><span>粘贴完整 JSON，然后应用；解析或校验失败时保留上一张图。</span></label><textarea id="json" spellcheck="false" aria-describedby="json-help"></textarea><div class="editor-actions"><button class="primary" id="apply-json" type="button">应用 JSON</button><p class="hint" id="json-help">只写图表原始数据，不需要 runtimeVersion / diagram 外壳。</p></div></div></section>
-        </div>
+}</script>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="代码与 JSON 工作区">
+          <div class="card-head">
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" data-tab="code" aria-selected="true">正文代码</button>
+              <button type="button" role="tab" data-tab="json" aria-selected="false">原始 JSON</button>
+              <button type="button" role="tab" data-tab="guide" aria-selected="false">接入说明</button>
+            </div>
+            <button class="btn btn-primary btn-sm" id="copy-snippet" type="button" disabled>复制代码</button>
+          </div>
+
+          <div class="tab-pane" data-pane="code">
+            <div class="address">
+              <label class="field"><span>Embed 版本目录地址</span>
+                <input id="resource-base" type="url" spellcheck="false" autocomplete="off" required>
+              </label>
+              <button class="btn btn-sm" id="pages-base" type="button">填入 Pages 地址</button>
+            </div>
+            <p class="status" id="copy-status" role="status" aria-live="polite" style="margin-top:0"></p>
+            <pre class="snippet" tabindex="0"><code id="snippet">加载预览后生成正文代码。</code></pre>
+            <div class="resource-links">
+              <a href="./archify-embed.js">JS</a>
+              <a href="./archify-embed.css">CSS</a>
+              <a href="./archify-embed-fonts.css">字体 CSS</a>
+              <a href="./archify-embed.mjs">ES Module</a>
+              <a href="./manifest.json">Manifest</a>
+              <a href="./README.md">完整参数文档</a>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-pane="json" hidden>
+            <textarea class="editor-area" id="json" spellcheck="false" aria-label="原始 Archify JSON"></textarea>
+            <div class="editor-bar">
+              <button class="btn btn-primary btn-sm" id="apply-json" type="button">应用 JSON</button>
+              <button class="btn btn-sm" id="reset-json" type="button">恢复当前示例</button>
+              <p class="hint">仅粘贴图表原始 JSON，无需 runtimeVersion / diagram 外壳。</p>
+            </div>
+          </div>
+
+          <div class="tab-pane" data-pane="guide" hidden>
+            <div class="guide-grid">
+              <div>
+                <h3>两块正文，完成接入</h3>
+                <p>文章中引入一次 <code>archify-embed.js</code>，随后每张图放一个 <code>script type="application/json" data-archify</code> 数据块，通过 <code>data-options</code> 精细控制每一个按钮、图例、默认缩放倍率（如 <code>initialZoom: 125</code>）和下方说明文字（<code>caption</code>）。</p>
+              </div>
+              <div>
+                <h3>皮肤与移动端触控</h3>
+                <p><code>colorTheme: "mist"</code> 读取宿主 CSS 变量，<code>colorTheme: "meadow"</code> 启用暖奶油/深可可双色皮肤。移动端默认放行文章纵向滚动，支持双指捏合缩放与放大后单指平移。</p>
+              </div>
+            </div>
+          </div>
+        </section>
       </div>
-      <section class="panel copy-section" id="copy" aria-labelledby="copy-heading"><div class="section-head"><h2 id="copy-heading">复制到 Markdown 正文</h2><button class="primary" id="copy-snippet" type="button" disabled>复制正文代码</button></div><div class="copy-body"><div class="address"><label class="field"><span>用于复制的 Embed 版本目录地址</span><input id="resource-base" type="url" spellcheck="false" autocomplete="off" required aria-describedby="resource-help"></label><button class="secondary" id="pages-base" type="button">填入 GitHub Pages 地址</button></div><p class="hint" id="resource-help">预览始终使用同目录资源；复制代码使用此处的完整地址。请确保目标目录已部署。</p><p class="status" id="copy-status" role="status" aria-live="polite"></p><pre class="snippet" tabindex="0" aria-label="可复制的正文代码"><code id="snippet">加载预览后生成正文代码。</code></pre><div class="resource-links"><a href="./archify-embed.js">JS ↗</a><a href="./archify-embed.css">CSS ↗</a><a href="./archify-embed-fonts.css">字体 CSS ↗</a><a href="./archify-embed.mjs">ES Module ↗</a><a href="./manifest.json">Manifest ↗</a><a href="./README.md">参数与说明 ↗</a></div></div></section>
-      <div class="explain"><section><h2>两块正文，完成接入</h2><p>第一块 <code>script src</code> 引入库，库自动加载 CSS 和字体。第二块 <code>script type="application/json" data-archify</code> 保存原始图表，<code>data-options</code> 就是参数对象。同篇文章的后续图表只需再放 JSON 块；粘贴时保留 HTML 标签，去掉展示代码用的反引号围栏。</p></section><section><h2>跟随博客主题</h2><p><code>theme: "auto"</code> 跟随宿主明暗；<code>colorTheme: "mist"</code> 读取 宿主博客常用 CSS 变量；<code>colorTheme: "meadow"</code> 启用Meadow 暖野浅/深双色皮肤。其他博客可以传 <code>colors</code>，值支持 CSS 颜色和 <code>var(--你的变量)</code>。正文平台需要允许原始 HTML 与脚本；过滤脚本的平台无法仅靠正文接入。</p></section></div>
     </main>
-    <footer><span>Embed 0.2.0 · architecture / workflow / sequence / dataflow / lifecycle / erd / class / tree / timeline / waterfall</span><div><a href="../../index.html">Runtime 演示</a> · <a href="./LICENSE">MIT</a> · <a href="./JetBrainsMono-OFL.txt">字体许可</a> · <a href="https://github.com/Sonder9999/archify_pages">GitHub</a></div></footer>
+
+    <footer>
+      <span>Archify Embed 0.2.0 · 10 Diagram Types</span>
+      <div><a href="../../index.html">Runtime 演示</a> · <a href="./LICENSE">MIT</a> · <a href="./JetBrainsMono-OFL.txt">字体许可</a> · <a href="https://github.com/Sonder9999/archify_pages">GitHub</a></div>
+    </footer>
   </div>
+
   <script type="application/json" id="samples">{
   "architecture": {
     "schema_version": 1,
@@ -1987,105 +2226,181 @@
       const byId = id => document.getElementById(id);
       const samples = JSON.parse(byId('samples').textContent);
       const canonical = 'https://sonder9999.github.io/archify_pages/embed/0.2.0/';
-      const parts = ['Motion','Export','Search','Fullscreen','Title','Theme','Preset','Notes','Index'];
-      const colorKeys = ['surface','text','accent','muted','border'];
+      const defaultOn = new Set(['Help', 'Zoom', 'Fit', 'Fullscreen', 'Legend']);
+      const parts = ['Title', 'Theme', 'Preset', 'Motion', 'Export', 'Search', 'Help', 'Zoom', 'Fit', 'Fullscreen', 'Legend', 'Notes', 'Index'];
+      const colorKeys = ['surface', 'text', 'accent', 'muted', 'border'];
       let accepted = samples.architecture;
-      let acceptedOptions = {height:560};
+      let acceptedOptions = { height: 480 };
       let snippet = '';
       let busy = false;
+      let pendingApply = null;
+      let debounceTimer = null;
       let element;
-      const status = (id, message, error = false) => {byId(id).textContent = message;byId(id).dataset.error = String(error);};
-      const safeJson = value => JSON.stringify(value, null, 2).replaceAll('<', '\\u003c');
-      const attribute = value => value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#39;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
-      const closingScript = '</' + 'script>';
+
+      const status = (id, msg, err = false) => { const el = byId(id); el.textContent = msg; el.dataset.error = String(err); };
+      const safeJson = v => JSON.stringify(v, null, 2).replaceAll('<', '\u003c');
+      const attr = v => v.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll("'", '&#39;').replaceAll('<', '&lt;').replaceAll('>', '&gt;');
+      const closeScript = '</' + 'script>';
+
       byId('resource-base').value = /^https?:$/.test(location.protocol) ? new URL('./', location.href).href : canonical;
       byId('json').value = JSON.stringify(accepted, null, 2);
 
       function optionsFromForm() {
-        const options = {height:Number(byId('height').value)};
-        if(byId('theme').value !== 'auto') options.theme = byId('theme').value;
-        if(byId('palette').value === 'mist' || byId('palette').value === 'meadow') options.colorTheme = byId('palette').value;
-        if(byId('palette').value === 'custom') options.colors = Object.fromEntries(colorKeys.map(key => [key, byId(key).value]));
-        if(!byId('motion').checked) options.motion = 'still';
-        for(const part of parts) {
-          const show = byId('show' + part).checked;
-          if(part === 'Fullscreen' ? !show : show) options['show' + part] = show;
+        const opts = { height: Number(byId('height').value) };
+        if (byId('theme').value !== 'auto') opts.theme = byId('theme').value;
+        const pal = byId('palette').value;
+        if (pal === 'mist' || pal === 'meadow') opts.colorTheme = pal;
+        if (pal === 'custom') opts.colors = Object.fromEntries(colorKeys.map(k => [k, byId(k).value]));
+        const zoom = Number(byId('initialZoom').value);
+        if (Number.isInteger(zoom) && zoom >= 50 && zoom <= 250 && zoom !== 100) opts.initialZoom = zoom;
+        const cap = byId('caption').value.trim();
+        if (cap) opts.caption = cap;
+        if (!byId('motion').checked) opts.motion = 'still';
+        for (const p of parts) {
+          const on = byId('show' + p).checked;
+          if (defaultOn.has(p) ? !on : on) opts['show' + p] = on;
         }
-        return options;
+        return opts;
       }
-      function fullOptions(options) {
-        return {theme:'auto',motion:'auto',colorTheme:null,colors:null,...Object.fromEntries(parts.map(part => ['show' + part, part === 'Fullscreen'])),...options};
+
+      function fullOptions(opts) {
+        return {
+          theme: 'auto', motion: 'auto', colorTheme: null, colors: null, initialZoom: null, caption: null,
+          ...Object.fromEntries(parts.map(p => ['show' + p, defaultOn.has(p)])),
+          ...opts,
+        };
       }
+
       function syncSnippet() {
         try {
           const raw = byId('resource-base').value.trim();
           const url = new URL(raw);
-          if(!/^https?:$/.test(url.protocol) || url.username || url.password || url.search || url.hash) throw new Error('请填写不含账号、查询或锚点的 HTTP(S) 版本目录地址。');
+          if (!/^https?:$/.test(url.protocol) || url.username || url.password || url.search || url.hash) {
+            throw new Error('请填写不含账号、查询或锚点的 HTTP(S) 目录地址。');
+          }
           const base = url.href.replace(/\/?$/, '/');
-          snippet = '<script src="' + attribute(base + 'archify-embed.js') + '" defer>' + closingScript + '\n' +
-            '<script type="application/json" data-archify data-options=\'' + attribute(JSON.stringify(acceptedOptions)) + '\'>\n' + safeJson(accepted) + '\n' + closingScript;
+          snippet = '<script src="' + attr(base + 'archify-embed.js') + '" defer>' + closeScript + '\n' +
+            '<script type="application/json" data-archify data-options=\'' + attr(JSON.stringify(acceptedOptions)) + '\'>\n' +
+            safeJson(accepted) + '\n' + closeScript;
           byId('snippet').textContent = snippet;
           byId('copy-snippet').disabled = false;
-          status('copy-status', '代码对应已应用的图表和参数。');
-        } catch(error) {
-          snippet = '';byId('copy-snippet').disabled = true;
-          status('copy-status', error.message, true);
+          byId('quick-copy').disabled = false;
+          status('copy-status', '代码已同步当前图表与参数。');
+        } catch (err) {
+          snippet = '';
+          byId('copy-snippet').disabled = true;
+          byId('quick-copy').disabled = true;
+          status('copy-status', err.message, true);
         }
       }
+
       function syncInfo() {
         byId('diagram-info').textContent = accepted.diagram_type + ' · schema ' + accepted.schema_version;
         byId('stage').dataset.hostTheme = acceptedOptions.theme || 'dark';
         syncSnippet();
       }
-      async function apply(data, options) {
-        if(busy || !element || !byId('settings').reportValidity()) return;
+
+      async function apply(data, opts) {
+        if (!element || !byId('settings').reportValidity()) return;
+        if (busy) { pendingApply = { data, opts }; return; }
         busy = true;
-        for(const id of ['apply-options','apply-json','sample','reset-json']) byId(id).disabled = true;
         status('preview-status', '正在应用…');
         try {
           await element.ready;
-          await element.setDiagram(data);
-          await element.setOptions(fullOptions(options));
-          accepted = data;acceptedOptions = options;
+          if (data !== accepted) await element.setDiagram(data);
+          await element.setOptions(fullOptions(opts));
+          accepted = data;
+          acceptedOptions = opts;
           byId('preview-data').textContent = safeJson(data);
           syncInfo();
-          // Toolbar/height changes trigger the viewer's resize layout. Fit only
-          // after that layout settles so the playground shows the whole sample.
-          await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-          element.fit();status('preview-status', '已应用 · ' + data.meta.title);
-        } catch(error) {
-          status('preview-status', '未应用：' + error.message, true);
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+          element.fit();
+          status('preview-status', '已应用 · ' + (data.meta?.title || data.diagram_type));
+        } catch (err) {
+          status('preview-status', '未应用：' + err.message, true);
         } finally {
           busy = false;
-          for(const id of ['apply-options','apply-json','sample','reset-json']) byId(id).disabled = false;
+          if (pendingApply) {
+            const next = pendingApply;
+            pendingApply = null;
+            apply(next.data, next.opts);
+          }
         }
       }
-      byId('settings').addEventListener('submit', event => {event.preventDefault();apply(accepted, optionsFromForm());});
-      byId('palette').addEventListener('change', () => {byId('colors').hidden = byId('palette').value !== 'custom';});
+
+      function scheduleApply() {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(() => apply(accepted, optionsFromForm()), 120);
+      }
+
+      byId('settings').addEventListener('submit', e => { e.preventDefault(); apply(accepted, optionsFromForm()); });
+      byId('palette').addEventListener('change', () => {
+        byId('colors').hidden = byId('palette').value !== 'custom';
+        apply(accepted, optionsFromForm());
+      });
       byId('sample').addEventListener('change', () => {
-        const data = samples[byId('sample').value];byId('json').value = JSON.stringify(data, null, 2);
+        const data = samples[byId('sample').value];
+        byId('json').value = JSON.stringify(data, null, 2);
         apply(data, optionsFromForm());
       });
-      byId('reset-json').addEventListener('click', () => {byId('json').value = JSON.stringify(samples[byId('sample').value], null, 2);});
+      for (const id of ['theme', 'motion', ...parts.map(p => 'show' + p)]) {
+        byId(id).addEventListener('change', () => apply(accepted, optionsFromForm()));
+      }
+      for (const id of ['height', 'initialZoom', 'caption', ...colorKeys]) {
+        byId(id).addEventListener('input', scheduleApply);
+      }
+
+      // Tabs
+      document.querySelectorAll('[data-tab]').forEach(btn => btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('[data-tab]').forEach(b => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
+        document.querySelectorAll('[data-pane]').forEach(p => { p.hidden = p.dataset.pane !== tab; });
+      }));
+
+      // Viewport preview toggle
+      document.querySelectorAll('[data-vp]').forEach(btn => btn.addEventListener('click', () => {
+        const vp = btn.dataset.vp;
+        byId('stage').dataset.viewport = vp;
+        document.querySelectorAll('[data-vp]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.vp === vp)));
+        requestAnimationFrame(() => requestAnimationFrame(() => element?.fit?.()));
+      }));
+
+      // Mobile sidebar collapse toggle
+      byId('sidebar-toggle').addEventListener('click', () => {
+        const sb = byId('sidebar');
+        const collapsed = sb.dataset.collapsed !== 'true';
+        sb.dataset.collapsed = String(collapsed);
+        byId('sidebar-toggle').setAttribute('aria-expanded', String(!collapsed));
+        byId('sidebar-toggle-label').textContent = collapsed ? '展开' : '收起';
+      });
+
+      // JSON editor
+      byId('reset-json').addEventListener('click', () => { byId('json').value = JSON.stringify(samples[byId('sample').value], null, 2); });
       byId('apply-json').addEventListener('click', () => {
-        if(!byId('settings').reportValidity()) return;
-        try {apply(JSON.parse(byId('json').value), optionsFromForm());}
-        catch(error) {status('preview-status', 'JSON 解析失败：' + error.message, true);}
+        if (!byId('settings').reportValidity()) return;
+        try { apply(JSON.parse(byId('json').value), optionsFromForm()); }
+        catch (err) { status('preview-status', 'JSON 解析失败：' + err.message, true); }
       });
-      byId('resource-base').addEventListener('input', syncSnippet);
-      byId('pages-base').addEventListener('click', () => {byId('resource-base').value = canonical;syncSnippet();});
-      byId('copy-snippet').addEventListener('click', async () => {
+
+      // Copy snippet
+      async function copyCode() {
         try {
-          if(!snippet) return;
-          if(!navigator.clipboard?.writeText) throw new Error('浏览器未提供剪贴板权限，请从代码框手动复制。');
-          await navigator.clipboard.writeText(snippet);status('copy-status', '已复制。粘贴到 Markdown 正文，保留原始 HTML 标签。');
-        } catch(error) {status('copy-status', '复制失败：' + error.message, true);}
-      });
+          if (!snippet) return;
+          if (!navigator.clipboard?.writeText) throw new Error('浏览器未开放剪贴板权限，请手动复制。');
+          await navigator.clipboard.writeText(snippet);
+          status('copy-status', '已复制到剪贴板。');
+        } catch (err) { status('copy-status', '复制失败：' + err.message, true); }
+      }
+      byId('copy-snippet').addEventListener('click', copyCode);
+      byId('quick-copy').addEventListener('click', copyCode);
+      byId('resource-base').addEventListener('input', syncSnippet);
+      byId('pages-base').addEventListener('click', () => { byId('resource-base').value = canonical; syncSnippet(); });
+
       document.addEventListener('DOMContentLoaded', async () => {
         element = byId('stage').querySelector('archify-diagram');
-        if(!element?.ready) {status('preview-status', '资源加载失败。请通过 HTTP(S) 打开，并检查同目录 JS / CSS / 字体。', true);return;}
-        try {await element.ready;syncInfo();status('preview-status', '已加载 · ' + accepted.meta.title);}
-        catch(error) {status('preview-status', '预览失败：' + error.message, true);}
+        if (!element?.ready) { status('preview-status', '资源加载失败，请通过 HTTP(S) 打开。', true); return; }
+        try { await element.ready; syncInfo(); status('preview-status', '已加载 · ' + accepted.meta.title); }
+        catch (err) { status('preview-status', '预览失败：' + err.message, true); }
       });
     })();
   </script>

@@ -34,13 +34,16 @@
 | --- | --- | --- |
 | `theme` | `"auto"` | 跟随宿主明暗；可选 `"light"`、`"dark"` |
 | `height` | `420` | 画布高度，120–10000 的整数，单位 px（窄屏移动端自动限制不超过 `68dvh`） |
+| `initialZoom` | `100`（未指定） | 初始与「完整适配」缩放倍率，50–250 的整数（百分比，如 `125` 表示 125%） |
+| `caption` | 未指定 | 图表下方说明文字（最多 500 字，留空或 `null` 时隐藏） |
 | `appearance` | `"blog"` | 文章配色；`"default"` 使用原预设外观 |
 | `preset` | `"classic"` | `classic`、`signal-flow`、`blueprint`、`editorial`；`null` 沿用作者预设 |
-| `colorTheme` | 未指定 | `"mist"` 读取 Mist 博客变量；`"meadow"` 启用Meadow 暖野浅/深双色皮肤 |
+| `colorTheme` | 未指定 | `"mist"` 读取宿主博客常用 CSS 变量；`"meadow"` 启用暖奶油/深可可双色皮肤 |
 | `colors` | 未指定 | 覆盖 `surface`、`text`、`accent`、`muted`、`border` |
 | `motion` | `"auto"` | 开启图表动态并尊重减少动态效果；`"still"` 关闭动态 |
+| `showHelp` / `showZoom` / `showFit` / `showFullscreen` | `true` | 分别控制右下角帮助（?）、缩放（-/+）、完整适配、全屏按钮；全部关闭时自动隐藏底栏 |
+| `showLegend` | `true` | 控制左下角图例显示 |
 | `showMotion` / `showExport` / `showSearch` | `false` | 分别控制动态、导出（SVG/PNG）、节点搜索入口 |
-| `showFullscreen` | `true` | 显示全屏按钮；退出全屏后自动恢复画布尺寸 |
 | `showTitle` / `showTheme` / `showPreset` / `showNotes` / `showIndex` | `false` | 控制大标题、主题切换、皮肤切换、说明卡片与节点索引 |
 | `interaction` | `"cooperative"` | 兼顾文章滚动；`"full"` 完整交互；`"none"` 禁用图表交互 |
 | `loading` | `"lazy"` | 接近视口时加载；`"eager"` 立即加载 |
